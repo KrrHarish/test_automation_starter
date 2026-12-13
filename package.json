@@ -1,0 +1,34 @@
+{
+  "name": "test-automation-starter",
+  "version": "1.0.0",
+  "description": "API + Chrome browser automation examples with Playwright, CodeceptJS and Selenium",
+  "scripts": {
+    "pw:test": "bddgen && playwright test",
+    "pw:ui": "bddgen && playwright test --project=chrome --headed",
+    "pw:api": "bddgen && playwright test --project=api",
+    "pw:report": "playwright show-report",
+    "codecept:test": "codeceptjs run --config codeceptjs/codecept.conf.js --steps",
+    "codecept:api": "codeceptjs run --config codeceptjs/codecept.conf.js --grep @api --steps",
+    "codecept:ui": "codeceptjs run --config codeceptjs/codecept.conf.js --grep @ui --steps",
+    "selenium:test": "mocha selenium/*.test.js --timeout 60000",
+    "cy:open": "cypress open --e2e --browser chrome",
+    "cy:run": "cypress run --browser chrome",
+    "cy:api": "cypress run --spec cypress/e2e/api.cy.js",
+    "cy:ui": "cypress run --browser chrome --spec cypress/e2e/ui.cy.js",
+    "test:all": "npm run pw:test && npm run codecept:test && npm run selenium:test && npm run cy:run",
+    "pw:gen": "bddgen",
+    "pw:smoke": "bddgen && playwright test --grep @smoke",
+    "pw:cucumber-report": "node -e \"require('child_process').exec((process.platform==='win32'?'start \"\" ':process.platform==='darwin'?'open ':'xdg-open ')+'cucumber-report/index.html')\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "axios": "^1.21.1",
+    "chai": "^4.5.0",
+    "codeceptjs": "^3.7.9",
+    "cypress": "^13.17.0",
+    "mocha": "^10.8.2",
+    "playwright": "^1.65.1",
+    "playwright-bdd": "^9.2.1",
+    "selenium-webdriver": "^4.46.0"
+  }
+}

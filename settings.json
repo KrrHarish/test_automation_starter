@@ -1,0 +1,7 @@
+{
+  "cucumber.features": ["tests/playwright/features/**/*.feature"],
+  "cucumber.glue": ["tests/playwright/steps/**/*.js"],
+
+  "cucumberautocomplete.steps": ["tests/playwright/steps/**/*.js"],
+  "cucumberautocomplete.syncfeatures": "tests/playwright/features/**/*.feature"
+}
